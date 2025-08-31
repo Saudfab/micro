@@ -1,244 +1,255 @@
-import React, { useEffect, useState, useRef } from "react";
-import { useParams } from "react-router-dom";
+import React, { useEffect, useState } from "react";
 import axios from "axios";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Autoplay, EffectFade } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/effect-fade";
-import {
-  IoIosArrowDropdown,
-  IoIosArrowDropleft,
-  IoIosArrowDropright,
-} from "react-icons/io";
+import { useParams, useNavigate } from "react-router-dom";
+import { Gauge, Thermometer, Wind, Ruler } from "lucide-react";
+import { motion } from "framer-motion";
+import logo from "../assets/logo.png";
 
 const ProductDetail = () => {
-  const { id } = useParams();
+  const { slug } = useParams(); 
+  const navigate = useNavigate();
   const [product, setProduct] = useState(null);
-  const [open, setOpen] = useState({
-    materials: false,
-    limits: false,
-    application: false,
-  });
 
-  const swiperRef = useRef(null);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [slug]);
 
   useEffect(() => {
     axios
-      .get(`http://localhost:5000/api/products/${id}`)
-      .then((res) => setProduct(res.data));
-  }, [id]);
+      .get(`http://localhost:5000/api/products/slug/${slug}`)
+      .then((res) => setProduct(res.data))
+      .catch((err) => console.error("Error fetching product:", err));
+  }, [slug]);
 
-  if (!product)
+  if (!product) {
     return (
-      <div className="flex justify-center items-center min-h-screen bg-gray-100">
-        <p className="text-xl font-semibold text-gray-600 animate-pulse">
-          Loading...
-        </p>
-      </div>
+      <div className="p-10 text-center text-gray-500 text-lg">Loading...</div>
     );
+  }
 
   return (
-    <div className="ml-64 bg-gradient-to-b from-white to-gray-100 min-h-screen">
-      {/* Hero Section */}
-      <section className="bg-blue-950 text-white py-20 text-center shadow-md">
-        <h2 className="text-5xl font-extrabold mb-3 tracking-tight">
-          Our Products
-        </h2>
-        <p className="text-lg text-blue-200">
-          Explore the specs, limits, and power of our solutions.
+    <div className="ml-64 bg-white min-h-screen px-4 md:px-8 py-10 max-w-7xl mx-auto">
+      {/* Back to Dashboard + Title */}
+      <motion.div
+        className="mb-14 flex items-center justify-between"
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+      >
+        <button
+          onClick={() => navigate("/dashboard")}
+          className="px-5 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition"
+        >
+          ← Back to Dashboard
+        </button>
+        <h1 className="text-4xl md:text-5xl font-bold text-gray-900">
+          {product.name}
+        </h1>
+      </motion.div>
+
+      {/* Application */}
+      {product.application && (
+        <p className="text-lg text-gray-600 leading-relaxed text-justify bg-gray-50 p-6 rounded-xl shadow-sm border w-full mb-12">
+          {product.application}
         </p>
-      </section>
+      )}
 
-      {/* Product Details */}
-      <div className="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-2 gap-12 bg-white mt-[-50px] rounded-xl shadow-lg relative z-10">
-        {/* Left Side: Text */}
-        <div>
-          <span className="inline-block bg-blue-600 text-white px-4 py-1 rounded-full text-sm font-bold mb-4">
-            TYPE {product.type}
-          </span>
-
-          <h3 className="text-4xl font-bold text-gray-800 mb-6">
-            {product.name}
-          </h3>
-
-          {/* Dropdowns */}
-          <div className="space-y-6 text-gray-700">
-            {/* Materials */}
-            <div>
-              <button
-                onClick={() =>
-                  setOpen((prev) => ({ ...prev, materials: !prev.materials }))
-                }
-                className="w-full flex justify-between items-center text-left font-semibold text-xl text-blue-800"
-              >
-                <span>🔩 Materials</span>
-                <IoIosArrowDropdown
-                  className={`text-2xl transition-transform duration-300 ${
-                    open.materials ? "rotate-180" : ""
-                  }`}
-                />
-              </button>
-              {open.materials && (
-                <ul className="list-disc list-inside mt-2 text-gray-600 text-m ml-2">
-                  {product.materials?.sealRingFaces && (
-                    <li>
-                      <strong>Seal Ring Faces:</strong>{" "}
-                      {product.materials.sealRingFaces}
-                    </li>
-                  )}
-                  {product.materials?.seatFaces && (
-                    <li>
-                      <strong>Seat Faces:</strong>{" "}
-                      {product.materials.seatFaces}
-                    </li>
-                  )}
-                  {product.materials?.elastomer && (
-                    <li>
-                      <strong>Elastomer:</strong> {product.materials.elastomer}
-                    </li>
-                  )}
-                  {product.materials?.moc && (
-                    <li>
-                      <strong>MOC:</strong> {product.materials.moc}
-                    </li>
-                  )}
-                  {product.materials?.bellowMoc && (
-                    <li>
-                      <strong>Bellow MOC:</strong>{" "}
-                      {product.materials.bellowMoc}
-                    </li>
-                  )}
-                  {product.materials?.endFittingMoc && (
-                    <li>
-                      <strong>End Fitting MOC:</strong>{" "}
-                      {product.materials.endFittingMoc}
-                    </li>
-                  )}
-                </ul>
-              )}
+      {/* Product Image(s) + Operating Limits */}
+      <motion.div
+        className="grid lg:grid-cols-2 gap-12 mb-20 items-center"
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7 }}
+        viewport={{ once: true }}
+      >
+        {/* Product Image Card */}
+        <div className="flex justify-center">
+          <motion.div
+            className="relative rounded-2xl shadow-lg border w-full max-w-md flex items-center justify-center overflow-hidden"
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6 }}
+          >
+            {/* Background Triangle */}
+            <div className="absolute inset-0 bg-white">
+              <div
+                className="absolute inset-0"
+                style={{
+                  clipPath: "polygon(0% 100%, 0% 40%, 120% 100%)",
+                  backgroundColor: "#1e3a8a", // Tailwind blue-900
+                }}
+              ></div>
             </div>
 
-            {/* Operating Limits */}
-            <div>
-              <button
-                onClick={() =>
-                  setOpen((prev) => ({ ...prev, limits: !prev.limits }))
-                }
-                className="w-full flex justify-between items-center text-left font-semibold text-xl text-blue-800"
-              >
-                <span>⚙️ Operating Limits</span>
-                <IoIosArrowDropdown
-                  className={`text-2xl transition-transform duration-300 ${
-                    open.limits ? "rotate-180" : ""
-                  }`}
-                />
-              </button>
-              {open.limits && (
-                <ul className="list-disc list-inside mt-2 text-gray-600 text-m ml-2">
-                  {product.operatingLimits?.shaftDia && (
-                    <li>
-                      <strong>Shaft Dia.:</strong>{" "}
-                      {product.operatingLimits.shaftDia}
-                    </li>
-                  )}
-                  {product.operatingLimits?.pressure && (
-                    <li>
-                      <strong>Pressure:</strong>{" "}
-                      {product.operatingLimits.pressure}
-                    </li>
-                  )}
-                  {product.operatingLimits?.temperature && (
-                    <li>
-                      <strong>Temperature:</strong>{" "}
-                      {product.operatingLimits.temperature}
-                    </li>
-                  )}
-                  {product.operatingLimits?.speed && (
-                    <li>
-                      <strong>Speed:</strong> {product.operatingLimits.speed}
-                    </li>
-                  )}
-                </ul>
-              )}
-            </div>
+            {/* Watermark */}
+            <img
+              src={logo}
+              alt="Falcon Sealing Technology"
+              className="absolute top-3 left-3 w-28 opacity-90"
+            />
 
-            {/* Application */}
-            <div>
-              <button
-                onClick={() =>
-                  setOpen((prev) => ({
-                    ...prev,
-                    application: !prev.application,
-                  }))
-                }
-                className="w-full flex justify-between items-center text-left font-semibold text-xl text-blue-800"
-              >
-                <span>📦 Application</span>
-                <IoIosArrowDropdown
-                  className={`text-2xl transition-transform duration-300 ${
-                    open.application ? "rotate-180" : ""
-                  }`}
-                />
-              </button>
-              {open.application && (
-                <p className="mt-2 text-gray-600">{product.application}</p>
+            {/* Product Image */}
+            <img
+              src={product.images?.[0] || product.image || "/placeholder.jpg"}
+              alt={product.name}
+              className="relative z-10 w-full h-80 object-contain p-6"
+            />
+          </motion.div>
+        </div>
+
+        {/* Operating Limits */}
+        {(product.operatingLimits ||
+          product.operatingLimits?.shaftDia ||
+          product.operatingLimits?.pressure ||
+          product.operatingLimits?.temperature ||
+          product.operatingLimits?.speed ||
+          product.operatingLimits?.tsPressureLimit20 ||
+          product.operatingLimits?.tsPressureLimit40) && (
+          <div>
+            <h2 className="text-2xl font-semibold text-gray-900 mb-6">
+              Operating Limits
+            </h2>
+            <div className="space-y-4">
+              {product.operatingLimits?.shaftDia && (
+                <div className="flex items-center gap-3 text-gray-700">
+                  <Ruler className="w-5 h-5 text-blue-600" />
+                  <span>
+                    <strong>Shaft Dia:</strong>{" "}
+                    {product.operatingLimits.shaftDia}
+                  </span>
+                </div>
+              )}
+              {product.operatingLimits?.pressure && (
+                <div className="flex items-center gap-3 text-gray-700">
+                  <Gauge className="w-5 h-5 text-indigo-600" />
+                  <span>
+                    <strong>Pressure:</strong>{" "}
+                    {product.operatingLimits.pressure}
+                  </span>
+                </div>
+              )}
+              {product.operatingLimits?.temperature && (
+                <div className="flex items-center gap-3 text-gray-700">
+                  <Thermometer className="w-5 h-5 text-red-500" />
+                  <span>
+                    <strong>Temperature:</strong>{" "}
+                    {product.operatingLimits.temperature}
+                  </span>
+                </div>
+              )}
+              {product.operatingLimits?.speed && (
+                <div className="flex items-center gap-3 text-gray-700">
+                  <Wind className="w-5 h-5 text-green-600" />
+                  <span>
+                    <strong>Speed:</strong> {product.operatingLimits.speed}
+                  </span>
+                </div>
+              )}
+              {product.operatingLimits?.tsPressureLimit20 && (
+                <div className="flex items-center gap-3 text-gray-700">
+                  <Wind className="w-5 h-5 text-green-600" />
+                  <span>
+                    <strong>TS 20 Pressure Limit:</strong> {product.operatingLimits.tsPressureLimit20}
+                  </span>
+                </div>
+              )}
+              {product.operatingLimits?.tsPressureLimit40 && (
+                <div className="flex items-center gap-3 text-gray-700">
+                  <Wind className="w-5 h-5 text-green-600" />
+                  <span>
+                    <strong>TS 40 Pressure Limit:</strong> {product.operatingLimits.tsPressureLimit40}
+                  </span>
+                </div>
               )}
             </div>
           </div>
-        </div>
+        )}
 
-        {/* Right Side: Images  */}
-        <div className="flex flex-col items-center gap-6 relative">
-          <Swiper
-            onSwiper={(swiper) => {
-              swiperRef.current = swiper;
-            }}
-            loop={true}
-            modules={[Navigation, Autoplay, EffectFade]}
-            effect="fade"
-            autoplay={{
-              delay: 3000,
-              disableOnInteraction: false,
-            }}
-            className="w-full max-w-lg mx-auto relative"
-          >
-            {product.image && (
-              <SwiperSlide>
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  className="h-[350px] w-full object-contain rounded-xl shadow-lg"
-                />
-              </SwiperSlide>
-            )}
-            {product.image2 && (
-              <SwiperSlide>
-                <img
-                  src={product.image2}
-                  alt={`${product.name} - Additional`}
-                  className="h-[350px] w-full object-contain rounded-xl shadow-lg"
-                />
-              </SwiperSlide>
-            )}
+      </motion.div>
 
-            {/* Left Arrow */}
-            <button
-              onClick={() => swiperRef.current?.slidePrev()}
-              className="absolute top-1/2 left-2 transform -translate-y-1/2 z-10"
-            >
-              <IoIosArrowDropleft className="text-3xl text-white drop-shadow hover:scale-125 transition-transform duration-200" />
-            </button>
+      {/* Materials of Construction + Second Image */}
+      <motion.div
+        className="grid lg:grid-cols-2 gap-12 mb-20"
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7 }}
+        viewport={{ once: true }}
+      >
+        {/* Materials */}
+        {product.materials && (
+          <div>
+            <h2 className="text-2xl font-semibold text-gray-900 mb-6">
+              Materials
+            </h2>
+            <div className="border rounded-lg overflow-hidden">
+              <dl className="divide-y divide-gray-200">
+                {product.materials.sealRingFaces && (
+                  <div className="px-4 py-3 bg-gray-50 flex justify-between">
+                    <dt className="font-medium text-gray-700">
+                      Seal Ring Faces
+                    </dt>
+                    <dd className="text-gray-600">
+                      {product.materials.sealRingFaces}
+                    </dd>
+                  </div>
+                )}
+                {product.materials.seatFaces && (
+                  <div className="px-4 py-3 flex justify-between">
+                    <dt className="font-medium text-gray-700">Seat Faces</dt>
+                    <dd className="text-gray-600">
+                      {product.materials.seatFaces}
+                    </dd>
+                  </div>
+                )}
+                {product.materials.elastomer && (
+                  <div className="px-4 py-3 bg-gray-50 flex justify-between">
+                    <dt className="font-medium text-gray-700">Elastomer</dt>
+                    <dd className="text-gray-600">
+                      {product.materials.elastomer}
+                    </dd>
+                  </div>
+                )}
+                {product.materials.moc && (
+                  <div className="px-4 py-3 flex justify-between">
+                    <dt className="font-medium text-gray-700">MOC</dt>
+                    <dd className="text-gray-600">{product.materials.moc}</dd>
+                  </div>
+                )}
+                {product.materials.bellowMoc && (
+                  <div className="px-4 py-3 bg-gray-50 flex justify-between">
+                    <dt className="font-medium text-gray-700">Bellow MOC</dt>
+                    <dd className="text-gray-600">
+                      {product.materials.bellowMoc}
+                    </dd>
+                  </div>
+                )}
+                {product.materials.endFittingMoc && (
+                  <div className="px-4 py-3 flex justify-between">
+                    <dt className="font-medium text-gray-700">
+                      End Fitting MOC
+                    </dt>
+                    <dd className="text-gray-600">
+                      {product.materials.endFittingMoc}
+                    </dd>
+                  </div>
+                )}
+              </dl>
+            </div>
+          </div>
+        )}
 
-            {/* Right Arrow */}
-            <button
-              onClick={() => swiperRef.current?.slideNext()}
-              className="absolute top-1/2 right-2 transform -translate-y-1/2 z-10"
-            >
-              <IoIosArrowDropright className="text-3xl text-white drop-shadow hover:scale-125 transition-transform duration-200" />
-            </button>
-          </Swiper>
-        </div>
-      </div>
+        {/* Second Image */}
+        {product.image2 && (
+          <div className="flex justify-center">
+            <img
+              src={product.image2}
+              alt="Second view"
+              loading="lazy"
+              className="w-80 h-80 object-contain rounded-lg border shadow-sm"
+            />
+          </div>
+        )}
+      </motion.div>
     </div>
   );
 };

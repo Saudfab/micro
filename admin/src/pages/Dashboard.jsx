@@ -25,6 +25,11 @@ function Dashboard() {
     return () => window.removeEventListener("resize", updateItemsPerPage);
   }, []);
 
+  // Reset to first page when search query changes
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchQuery]);
+
   const fetchProducts = async () => {
     try {
       const res = await api.get("/products");
@@ -134,7 +139,7 @@ function Dashboard() {
                     <img
                       src={p.image}
                       alt={p.name}
-                      className="w-12 h-12 object-cover rounded-lg"
+                      className="w-12 h-12 object-contain rounded-lg"
                     />
                   ) : (
                     <span className="text-gray-400 italic">No Image</span>
@@ -144,7 +149,7 @@ function Dashboard() {
                 {/* Name (clickable) */}
                 <td
                   className="px-4 py-3 font-medium text-blue-600 hover:underline"
-                  onClick={() => navigate(`/product/${p._id}`)}
+                  onClick={() => navigate(`/product/${p.slug}`)}
                 >
                   {p.name}
                 </td>

@@ -1,7 +1,7 @@
-import hero1 from "./hero1.png";
-import hero2 from "./hero2.png";
-import hero3 from "./hero3.png";
-import hero4 from "./hero4.png";
+import hero1 from "./hero1.jpg";
+import hero2 from "./hero2.mp4";
+import hero3 from "./hero3.jpg";
+import hero4 from "./hero4.mp4";
 import aboutImg from "./about.png";
 import fullwidth from "./fullwidth.png";
 import fullwidthmobile from "./fullwidthmobile.png";
@@ -18,17 +18,26 @@ import expert2 from "./expert2.png";
 import expert3 from "./expert3.png";
 import logo from "./logo.png";
 import logo1 from "./logo1.png";
-import service from "./service.png";
-import service1 from "./service1.png";
-import service2 from "./service2.png";
+import s1 from "./s1.png";
+import s2 from "./s2.png";
+import s3 from "./s3.png";
+import s4 from "./s4.png";
+import s5 from "./s5.png";
+import s6 from "./s6.png";
 import Seal from "./Seal.png";
-import food from "./food.png";
-import oil from "./oil.png";
-import pharma from "./pharma.png";
-import building from "./building.png";
-import auto from "./auto.png";
-
-
+import Pharmaceutical from "./Pharmaceutical.png";
+import Petrochemical from "./Petrochemical.png";
+import Paper from "./Paper.png";
+import Mining from "./Mining.png";
+import Automobile from "./Automobile.png";
+import Beverages from "./Beverages.png";
+import oilgas from "./oilgas.png";
+import Marine from "./Marine.png";
+import Chemical from "./Chemical.png";
+import Agriculture from "./Agriculture.png";
+import PowerPlant from "./Powerplant.png";
+import Textile from "./Textile.png";
+import Building from "./building.png";
 
 export {
   logo,
@@ -51,13 +60,24 @@ export {
   expert1,
   expert2,
   expert3,
-  service,
-  service1,
-  service2,
+  s1,
+  s2,
+  s3,
+  s4,
+  s5,
+  s6,
   Seal,
-  oil,
-  food,
-  pharma,
-  auto,
-  building
+  Pharmaceutical,
+  Petrochemical, 
+  Paper,
+  Mining,
+  Automobile,
+  Beverages,
+  oilgas,
+  Marine,
+  Chemical, 
+  Agriculture,
+  PowerPlant,
+  Textile,
+  Building
 };

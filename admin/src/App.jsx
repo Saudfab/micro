@@ -53,14 +53,15 @@ function AppWrapper() {
               </ProtectedRoute>
             }
           />
-          <Route
-  path="/product/:id"
+  <Route
+  path="/product/:slug"
   element={
     <ProtectedRoute>
       <ProductDetail />
     </ProtectedRoute>
   }
 />
+
         </Routes>
         
       </main>

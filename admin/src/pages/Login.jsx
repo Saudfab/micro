@@ -53,7 +53,7 @@ function Login() {
         initial={{ opacity: 0, y: -40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="backdrop-transparent-md bg-white/10 p-8 rounded-2xl shadow-2xl w-full max-w-sm border border-white/30"
+        className="backdrop-blur-md bg-white/10 p-8 rounded-2xl shadow-2xl w-full max-w-sm border border-white/30"
       >
         <h1 className="text-3xl text-white font-bold mb-6 text-center">
           ADMIN LOGIN
@@ -64,6 +64,7 @@ function Login() {
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
+          {/* Username */}
           <div className="relative">
             <FaUser className="absolute left-3 top-3 text-white/70" />
             <input
@@ -73,12 +74,13 @@ function Login() {
               onChange={handleChange}
               placeholder="Username"
               required
-              className="w-full pl-10 pr-4 py-2 rounded-lg bg-white/20 text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/40"
               autoComplete="username"
               disabled={loading}
+              className="w-full pl-10 pr-4 py-2 rounded-lg bg-white/20 text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/40 disabled:opacity-50"
             />
           </div>
 
+          {/* Password */}
           <div className="relative">
             <FaLock className="absolute left-3 top-3 text-white/70" />
             <input
@@ -88,12 +90,14 @@ function Login() {
               onChange={handleChange}
               placeholder="Password"
               required
-              className="w-full pl-10 pr-10 py-2 rounded-lg bg-white/20 text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/40"
               autoComplete="current-password"
               disabled={loading}
+              className="w-full pl-10 pr-10 py-2 rounded-lg bg-white/20 text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/40 disabled:opacity-50"
             />
             <div
-              className={`absolute right-3 top-3 text-white/70 cursor-pointer ${loading ? "opacity-50 cursor-not-allowed" : ""}`}
+              className={`absolute right-3 top-3 text-white/70 ${
+                loading ? "opacity-50 cursor-not-allowed" : "cursor-pointer"
+              }`}
               onClick={() => {
                 if (!loading) setShowPassword(!showPassword);
               }}
@@ -102,6 +106,7 @@ function Login() {
             </div>
           </div>
 
+          {/* Submit Button */}
           <motion.button
             whileHover={{ scale: loading ? 1.0 : 1.03 }}
             whileTap={{ scale: loading ? 1.0 : 0.98 }}

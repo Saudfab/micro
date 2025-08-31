@@ -3,6 +3,7 @@ import AOS from "aos";
 import "aos/dist/aos.css";
 import { FaPhone, FaMapMarkerAlt, FaEnvelope } from "react-icons/fa";
 import { motion } from "framer-motion";
+import Contactbg from "../assets/Contactbg1.png";
 
 const Contact = () => {
   const [form, setForm] = useState({
@@ -31,29 +32,33 @@ const Contact = () => {
   };
 
   const validate = () => {
-    const newErrors = {};
+  const newErrors = {};
 
-    if (!form.firstName.trim()) newErrors.firstName = "First name is required";
-    if (!form.lastName.trim()) newErrors.lastName = "Last name is required";
+  if (!form.firstName.trim()) newErrors.firstName = "First name is required";
+  if (!form.lastName.trim()) newErrors.lastName = "Last name is required";
 
-    if (!form.email.trim()) {
-      newErrors.email = "Email is required";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
-      newErrors.email = "Enter a valid email address";
-    }
+  if (!form.email.trim()) {
+    newErrors.email = "Email is required";
+  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+    newErrors.email = "Enter a valid email address";
+  }
 
-    if (!form.phone.trim()) {
-      newErrors.phone = "Phone number is required";
-    } else if (!/^\d{10}$/.test(form.phone)) {
-      newErrors.phone = "Phone must be exactly 10 digits";
-    }
+  if (!form.phone.trim()) {
+    newErrors.phone = "Phone number is required";
+  } else if (!/^\d{10}$/.test(form.phone)) {
+    newErrors.phone = "Phone must be exactly 10 digits";
+  }
 
-    if (!form.subject.trim()) newErrors.subject = "Subject is required";
-    if (!form.message.trim()) newErrors.message = "Message is required";
+  if (!form.companyName.trim()) {
+    newErrors.companyName = "Company name is required";
+  }
 
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
+  if (!form.subject.trim()) newErrors.subject = "Subject is required";
+  if (!form.message.trim()) newErrors.message = "Message is required";
+
+  setErrors(newErrors);
+  return Object.keys(newErrors).length === 0;
+};
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -109,18 +114,27 @@ const Contact = () => {
   };
 
   return (
+    
     <div className="overflow-hidden w-full bg-gradient-to-br from-gray-100 to-gray-200 p-6 flex flex-col items-center">
-      <motion.section
-        className="w-screen bg-blue-900 text-white text-center py-20 px-16 mb-5 -mt-4"
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        data-aos="fade-up"
+      {/* ✅ Header Section with background image */}
+      <header
+        className="relative h-64 md:h-72 bg-cover bg-center text-white flex flex-col items-center justify-center text-center py-20 px-16 mb-5 -mt-4 w-screen"
+        style={{ backgroundImage: `url(${Contactbg})` }}
       >
-        <h1 className="text-5xl md:text-6xl font-extrabold mb-4 tracking-tight">
-          Contact Us
-        </h1>
-      </motion.section>
+        <div className="absolute inset-0 bg-blue-900 bg-opacity-70"></div>
+        <motion.div
+          className="relative z-10 max-w-3xl"
+          initial={{ opacity: 0, y: -40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+        >
+          <h1 className="text-4xl md:text-5xl font-bold mb-4">Contact Us</h1>
+          <p className="max-w-2xl mx-auto text-base md:text-lg">
+            We're here to help you! Reach out for any queries, support, or collaboration.
+          </p>
+        </motion.div>
+      </header>
+
 
       <div
         className="w-full max-w-7xl flex flex-col md:flex-row gap-4 items-start justify-center"
@@ -180,7 +194,7 @@ const Contact = () => {
 
           <iframe
             title="Microwell Industries Location"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3769.364561196013!2d72.84898491490399!3d19.135844387058887!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c86de9e09b61%3A0x5f27dbceab1e26e9!2sPatel%20Park%2C%20Santacruz%20East%2C%20Mumbai%2C%20Maharashtra%20400055!5e0!3m2!1sen!2sin!4v1697039354174!5m2!1sen!2sin"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3467.512657669121!2d72.36534607511972!3d23.889146478576023!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395cf5d26bab9f2d%3A0x4e5fe7c737ce0583!2sMICRO-WELL%20INDUSTRIES!5e1!3m2!1sen!2sin!4v1756285351312!5m2!1sen!2sin"
             className="w-full h-44 rounded-md border border-gray-300"
             allowFullScreen=""
             loading="lazy"
@@ -291,18 +305,22 @@ const Contact = () => {
           </div>
 
           <div>
-            <label className="block text-gray-700 font-medium">
-              Company Name
-            </label>
-            <input
-              type="text"
-              name="companyName"
-              value={form.companyName}
-              onChange={handleChange}
-              className="w-full border border-gray-300 rounded-lg p-2 mt-1 focus:outline-none focus:ring-2 focus:ring-blue-400"
-              placeholder="Your Company"
-            />
-          </div>
+  <label className="block text-gray-700 font-medium">
+    Company Name<span className="text-red-600">*</span>
+  </label>
+  <input
+    type="text"
+    name="companyName"
+    value={form.companyName}
+    onChange={handleChange}
+    className="w-full border border-gray-300 rounded-lg p-2 mt-1 focus:outline-none focus:ring-2 focus:ring-blue-400"
+    placeholder="Your Company"
+  />
+  {errors.companyName && (
+    <p className="text-red-600 text-sm mt-1">{errors.companyName}</p>
+  )}
+</div>
+
 
           <div>
             <label className="block text-gray-700 font-medium">
@@ -345,6 +363,7 @@ const Contact = () => {
               !form.firstName ||
               !form.lastName ||
               !form.email ||
+              !form.companyName ||
               !form.phone ||
               !form.subject ||
               !form.message
@@ -355,6 +374,7 @@ const Contact = () => {
               !form.lastName ||
               !form.email ||
               !form.phone ||
+              !form.companyName ||
               !form.subject ||
               !form.message
                 ? "bg-gray-400 cursor-not-allowed"

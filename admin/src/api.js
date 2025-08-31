@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "https://microwell.onrender.com/api"
+  baseURL: "http://localhost:5000/api", // 👈 ensure this matches your backend
 });
 
 export default api;

@@ -3,6 +3,8 @@ import multer from "multer";
 import streamifier from "streamifier";
 import { v2 as cloudinary } from "cloudinary";
 import dotenv from "dotenv";
+import slugify from "slugify";  // 👈 add this on top
+
 
 dotenv.config();
 
@@ -34,6 +36,8 @@ export const uploadProduct = async (req, res) => {
       pressure,
       temperature,
       speed,
+      tsPressureLimit20,
+      tsPressureLimit40,
     } = req.body;
 
     const uploadToCloudinary = (fileBuffer) =>
@@ -53,8 +57,17 @@ export const uploadProduct = async (req, res) => {
       ? await uploadToCloudinary(req.files.image2[0].buffer)
       : null;
 
+      // Generate unique slug
+    let baseSlug = slugify(name, { lower: true, strict: true });
+    let uniqueSlug = baseSlug;
+    let count = 2;
+    while (await Product.findOne({ slug: uniqueSlug })) {
+      uniqueSlug = `${baseSlug}-${count++}`;
+    }
+
     const product = new Product({
       name,
+      slug: uniqueSlug,   // 👈 save slug here
       type,
       application,
       image: image1Url.secure_url,
@@ -73,6 +86,8 @@ export const uploadProduct = async (req, res) => {
         pressure,
         temperature,
         speed,
+        tsPressureLimit20,
+        tsPressureLimit40,
       },
     });
 
@@ -139,4 +154,16 @@ export const updateProductStatus = async (req, res) => {
     res.status(500).json({ message: "Error updating status", error });
   }
 };
+
+export const getProductBySlug = async (req, res) => {
+  try {
+    const product = await Product.findOne({ slug: req.params.slug });
+    if (!product) return res.status(404).json({ error: "Product not found" });
+    res.json(product);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Invalid product slug" });
+  }
+};
+
 

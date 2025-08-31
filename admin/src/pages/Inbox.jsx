@@ -31,6 +31,10 @@ function Inbox() {
     setEnquiries(sorted);
   };
 
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchQuery, filterDate]);
+  
   const handleDelete = async (id) => {
     const confirmed = window.confirm(
       "Are you sure you want to delete this enquiry?"

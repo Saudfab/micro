@@ -15,6 +15,7 @@ function UploadProduct() {
     sealRingFaces: "", seatFaces: "", elastomer: "", moc: "",
     bellowMoc: "", endFittingMoc: "",
     shaftDia: "", pressure: "", temperature: "", speed: "",
+    tsPressureLimit20: "", tsPressureLimit40: "",
   });
 
   const [images, setImages] = useState({ image: null, image2: null });
@@ -140,6 +141,8 @@ function UploadProduct() {
               <InputField label="Pressure" name="pressure" value={form.pressure} onChange={handleChange} />
               <InputField label="Temperature" name="temperature" value={form.temperature} onChange={handleChange} />
               <InputField label="Speed" name="speed" value={form.speed} onChange={handleChange} />
+              <InputField label="TS 20 Pressure Limit" name="tsPressureLimit20" value={form.tsPressureLimit20} onChange={handleChange} />
+              <InputField label="TS 40 Pressure Limit" name="tsPressureLimit40" value={form.tsPressureLimit40} onChange={handleChange} />
             </>
           )}
           {step === 3 && (
@@ -288,6 +291,8 @@ const ReviewSection = ({ form, previews, setStep }) => {
         { label: "Pressure", key: "pressure" },
         { label: "Temperature", key: "temperature" },
         { label: "Speed", key: "speed" },
+        { label: "TS 20 Pressure Limit", key: "tsPressureLimit20" },
+        { label: "TS 40 Pressure Limit", key: "tsPressureLimit40" },
       ],
     },
   ];

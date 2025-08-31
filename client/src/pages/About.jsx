@@ -2,6 +2,8 @@ import React from "react";
 import { motion } from "framer-motion";
 import { aboutImg } from "../assets";
 import { FaCheckCircle } from "react-icons/fa";
+import header from "../assets/header.png";
+
 
 export const fadeUp = {
   hidden: { opacity: 0, y: 50 },
@@ -15,19 +17,24 @@ export const fadeUp = {
 const About = () => {
   return (
     <div className="bg-white text-gray-800">
-      {/* Hero Section */}
-      <motion.section
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        variants={fadeUp}
-        className="bg-blue-900 text-white text-center py-20 px-6"
-      >
-        <h1 className="text-5xl md:text-6xl font-extrabold mb-4 tracking-tight">
-          About <span className="text-yellow-400">Us</span>
+      {/* ✅ Header Section with background image */}
+            <header
+              className="relative h-64 md:h-72 bg-cover bg-center text-white flex flex-col items-center justify-center text-center px-6 w-full"
+              style={{ backgroundImage: `url(${header})` }}
+            >
+              <div className="absolute inset-0 bg-blue-900 bg-opacity-70"></div>
+              <motion.div
+                className="relative z-10 max-w-3xl"
+                initial={{ opacity: 0, y: -40 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+              >
+                <h1 className="text-5xl md:text-6xl font-extrabold mb-4 tracking-tight">
+          About Us
         </h1>
         <p className="text-xl opacity-90">Discover who we are, what we build, and why we lead.</p>
-      </motion.section>
+              </motion.div>
+            </header>
 
       {/* Who We Are */}
       <section className="max-w-7xl mx-auto py-20 px-6 grid grid-cols-1 md:grid-cols-2 gap-14 items-center">
